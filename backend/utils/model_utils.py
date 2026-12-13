@@ -55,7 +55,7 @@ XGB_SEARCH_N_JOBS = 1
 # === IMPLEMENTASI LSTM ===
 # ==========================================
 def build_lstm_model():
-    """Membangun arsitektur LSTM."""
+    """Membangun dan mengompilasi model LSTM."""
     model = Sequential([
         LSTM(50, return_sequences=True, input_shape=(WINDOW_SIZE, 2)),
         Dropout(0.2),
@@ -69,7 +69,7 @@ def build_lstm_model():
 
 
 def train_lstm(X_train, y_train, epochs, patience):
-    """Melatih model LSTM dengan validasi split 10% dan early stopping."""
+    """Melatih model LSTM dengan validasi dan early stopping."""
     tf.random.set_seed(SEED)
     model = build_lstm_model()
     early_stopping = EarlyStopping(
@@ -122,6 +122,9 @@ def run_lstm(X_train, y_train, X_test, future_input, epochs, patience):
     """
     Fungsi utama untuk menjalankan model LSTM tunggal.
     Melakukan proses Training Model dan memberikan prediksi.
+
+    Returns:
+        Model terlatih, prediksi testing, dan prediksi masa depan.
     """
     future_3d = future_input.reshape(1, WINDOW_SIZE, 2)
 
@@ -136,7 +139,7 @@ def run_lstm(X_train, y_train, X_test, future_input, epochs, patience):
 # === IMPLEMENTASI XGBOOST ===
 # ==========================================
 def tune_xgboost(X_train, y_train, param_grid, n_iter):
-    """Melakukan Hyperparameter Tuning XGBoost menggunakan RandomizedSearchCV."""
+    """Mencari hyperparameter XGBoost dengan cross-validation acak."""
     n_iter = min(n_iter, _grid_size(param_grid))
     cv_folds = min(3, len(X_train))
     search = RandomizedSearchCV(
@@ -200,6 +203,9 @@ def run_xgboost(X_train, y_train, X_test, future_input, param_grid, n_iter):
     """
     Fungsi utama untuk menjalankan model XGBoost tunggal.
     Melakukan proses Training Model dan memberikan prediksi.
+
+    Returns:
+        Model terlatih, prediksi testing, dan prediksi masa depan.
     """
     X_train_2d = X_train.reshape(X_train.shape[0], -1)
     X_test_2d = X_test.reshape(X_test.shape[0], -1)
@@ -219,6 +225,9 @@ def run_hybrid(X_train, y_train, X_test, future_input, param_grid, n_iter, epoch
     """
     Fungsi utama untuk melatih model Hybrid LSTM + XGBoost (Residual Correction).
     LSTM dilatih sebagai base-learner, kemudian XGBoost memprediksi sisa kesalahan (residual error).
+
+    Returns:
+        Model LSTM-XGBoost, prediksi testing, dan prediksi masa depan.
     """
     future_3d = future_input.reshape(1, WINDOW_SIZE, 2)
     future_2d = future_input.reshape(1, -1)
@@ -262,7 +271,7 @@ def run_hybrid(X_train, y_train, X_test, future_input, param_grid, n_iter, epoch
 
 
 def extract_training_metadata(algorithm, model_obj):
-    """Ekstrak metadata proses training & hyperparameter tuning dari objek model."""
+    """Mengambil metadata training dan tuning dari model."""
     if algorithm == "xgboost":
         return {
             "xgboost_tuning": getattr(model_obj, "_tuning_report", None),
@@ -282,7 +291,7 @@ def extract_training_metadata(algorithm, model_obj):
 
 
 def _grid_size(param_grid):
-    """Total kombinasi parameter unik."""
+    """Menghitung total kombinasi parameter."""
     size = 1
     for values in param_grid.values():
         size *= len(values)
@@ -290,14 +299,14 @@ def _grid_size(param_grid):
 
 
 def inverse_transform_close(scaler, scaled_values, close_col_index=CLOSE_COL_INDEX):
-    """Kembalikan nilai hasil prediksi ke dalam skala harga asli (Denormalisasi)."""
+    """Mengubah nilai Close terskala kembali ke harga asli."""
     dummy = np.zeros((len(scaled_values), 2))
     dummy[:, close_col_index] = scaled_values
     return scaler.inverse_transform(dummy)[:, close_col_index]
 
 
 def evaluate_predictions(y_true, y_pred):
-    """Menghitung metrik evaluasi model (RMSE, MAE, MAPE)."""
+    """Menghitung metrik prediksi RMSE, MAE, dan MAPE."""
     y_true = np.asarray(y_true, dtype=float)
     y_pred = np.asarray(y_pred, dtype=float)
 

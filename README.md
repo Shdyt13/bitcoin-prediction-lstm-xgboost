@@ -311,7 +311,11 @@ Akses dashboard melalui browser di `http://localhost:5173`.
 ### 3. Langkah Penggunaan Dashboard
 
 1. Unggah berkas **`Data Training 2020 - 2025.csv`** dan **`Data Testing 2026.csv`** (tersedia di folder `backend/data/`) pada panel unggahan.
-2. Pilih algoritma pada sidebar (**XGBoost**, **LSTM**, atau **Hybrid**) lalu klik **Run Prediction** untuk menjalankan pemodelan serta menampilkan proyeksi 1, 3, dan 7 hari ke depan beserta grafik analisisnya.
+2. Sebelum menjalankan algoritma (**XGBoost**, **LSTM**, atau **Hybrid**), pilih salah satu konfigurasi parameter:
+   - **Default (Eksperimen Sebelumnya):** LSTM memakai 50 unit, dropout 0,2, learning rate 0,001, batch 32, maksimum 30 epoch, dan early stopping. XGBoost memakai `RandomizedSearchCV` 5 iterasi dengan 3-fold CV.
+   - **Best Parameter (Grid Search):** memakai parameter terbaik tersimpan secara terpisah untuk horizon H+1, H+3, dan H+7. Nilai `best_epoch` LSTM digunakan sebagai batas maksimum epoch, dan tabel konfigurasi menampilkan Validation RMSE hasil eksperimen.
+
+   Setelah memilih mode dan algoritma, klik **Run Prediction** untuk menampilkan proyeksi 1, 3, dan 7 hari ke depan beserta grafik analisisnya.
 3. Buka menu **Model Comparison** untuk melihat tabel komparasi metrik evaluasi (**RMSE**, **MAE**, **MAPE**) secara berdampingan dan klik **Export to Excel** untuk mengunduh laporan lengkap.
 
 ---

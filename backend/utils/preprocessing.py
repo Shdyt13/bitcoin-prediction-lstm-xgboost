@@ -7,7 +7,7 @@ class DataFormatError(ValueError):
     """Raised when the input CSV is missing expected columns or has no usable rows."""
 
 def _find_column(df, candidates):
-    """Return the first column name from `candidates` that exists in df, or raise."""
+    """Mengembalikan kolom pertama yang cocok dari daftar kandidat."""
     for name in candidates:
         if name in df.columns:
             return name
@@ -17,11 +17,7 @@ def _find_column(df, candidates):
     )
 
 def _clean_currency_column(series):
-    """
-    Strip currency symbols/letters/spaces and thousand separators, then
-    convert to float. Unparsable values become NaN instead of raising,
-    so a single malformed row doesn't crash the whole pipeline.
-    """
+    """Membersihkan nilai mata uang dan mengubahnya menjadi float."""
     cleaned = (
         series.astype(str)
         .str.replace(r"[^\d,.\-]", "", regex=True)  # drop "Rp", spaces, stray letters
@@ -34,16 +30,7 @@ def _clean_currency_column(series):
 # === PRA-PEMROSESAN DATA ===
 # ==========================================
 def clean_bitcoin_data(filepath):
-    """
-    Membaca dataset CSV harga Bitcoin dan membersihkan format mata uang.
-    Fungsi ini melakukan Pra-pemrosesan Data termasuk interpolasi nilai (ffill) 
-    dan penghapusan missing values.
-    
-    Returns (df, df_bersih, kolom_tanggal, kolom_close):
-    - df: dataframe utuh yang sudah diparsing, diurutkan berdasarkan tanggal
-    - df_bersih: hanya kolom Open/Close yang sudah dibersihkan (forward-filled, tanpa NaN)
-    - kolom_tanggal, kolom_close: nama kolom yang digunakan, berguna untuk plotting
-    """
+    """Membaca, membersihkan, mengurutkan, dan memvalidasi data Bitcoin dari CSV."""
     try:
         df = pd.read_csv(filepath, sep=None, engine="python")
     except FileNotFoundError:

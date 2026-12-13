@@ -1,0 +1,134 @@
+2026-11-19 16:22:52,760 [INFO] Memulai proses training model (XGBoost, LSTM, & Hybrid)...
+2026-11-19 16:22:52,761 [INFO] Membaca dan membersihkan dataset...
+2026-11-19 16:22:53,082 [INFO] Melakukan scaling (Min-Max) dan menyimpan scaler...
+2026-11-19 16:22:53,131 [INFO] Scaler Min-Max disimpan: Open=[74394442.56, 2071353339.85] | Close=[73878335.18, 2071359792.54]
+2026-11-19 16:22:53,161 [INFO] === Menjalankan Algoritma: XGBOOST ===
+2026-11-19 16:22:53,174 [INFO] --- Memproses XGBOOST | Target Horizon: 1 Hari ---
+2026-11-19 16:23:04,437 [INFO] [XGBOOST | H+1] Sekuens: train=2162, test=140, context_rows=30
+2026-11-19 16:23:04,439 [INFO] [XGBOOST | H+1] XGBoost RandomizedSearchCV (5 kandidat, 3-fold CV): best_cv_mae=0.09824165 | best_params={"n_estimators": 100, "learning_rate": 0.1, "max_depth": 3, "subsample": 0.8, "colsample_bytree": 0.8}
+2026-11-19 16:23:04,443 [INFO]     Kandidat #1 (rank=4): mean_cv_mae=0.10119379 | std=0.10390215 | n_est=100 lr=0.100 depth=5 sub=1.0 col=1.0
+2026-11-19 16:23:04,447 [INFO]     Kandidat #2 (rank=5): mean_cv_mae=0.10394781 | std=0.10743976 | n_est=200 lr=0.100 depth=5 sub=1.0 col=0.8
+2026-11-19 16:23:04,449 [INFO]     Kandidat #3 (rank=2): mean_cv_mae=0.09983304 | std=0.10237782 | n_est=100 lr=0.100 depth=3 sub=0.8 col=1.0
+2026-11-19 16:23:04,459 [INFO]     Kandidat #4 (rank=3): mean_cv_mae=0.10113803 | std=0.10465935 | n_est=100 lr=0.050 depth=3 sub=1.0 col=1.0
+2026-11-19 16:23:04,469 [INFO]     Kandidat #5 (rank=1): mean_cv_mae=0.09824165 | std=0.10087994 | n_est=100 lr=0.100 depth=3 sub=0.8 col=0.8 <-- BEST
+2026-11-19 16:23:04,502 [INFO] [XGBOOST | H+1] Evaluasi & Prediksi: RMSE=69907347.45 | MAE=47396747.95 | MAPE=3.8942% | Future_Pred=1361765932.59
+2026-11-19 16:23:04,538 [INFO] --- Memproses XGBOOST | Target Horizon: 3 Hari ---
+2026-11-19 16:23:16,948 [INFO] [XGBOOST | H+3] Sekuens: train=2160, test=140, context_rows=32
+2026-11-19 16:23:16,949 [INFO] [XGBOOST | H+3] XGBoost RandomizedSearchCV (5 kandidat, 3-fold CV): best_cv_mae=0.11240238 | best_params={"n_estimators": 100, "learning_rate": 0.05, "max_depth": 3, "subsample": 1.0, "colsample_bytree": 1.0}
+2026-11-19 16:23:16,949 [INFO]     Kandidat #1 (rank=4): mean_cv_mae=0.11634641 | std=0.10901226 | n_est=100 lr=0.100 depth=5 sub=1.0 col=1.0
+2026-11-19 16:23:16,950 [INFO]     Kandidat #2 (rank=5): mean_cv_mae=0.11884807 | std=0.11138437 | n_est=200 lr=0.100 depth=5 sub=1.0 col=0.8
+2026-11-19 16:23:16,952 [INFO]     Kandidat #3 (rank=2): mean_cv_mae=0.11376483 | std=0.11135148 | n_est=100 lr=0.100 depth=3 sub=0.8 col=1.0
+2026-11-19 16:23:16,954 [INFO]     Kandidat #4 (rank=1): mean_cv_mae=0.11240238 | std=0.10973957 | n_est=100 lr=0.050 depth=3 sub=1.0 col=1.0 <-- BEST
+2026-11-19 16:23:16,955 [INFO]     Kandidat #5 (rank=3): mean_cv_mae=0.11583555 | std=0.11360843 | n_est=100 lr=0.100 depth=3 sub=0.8 col=0.8
+2026-11-19 16:23:16,957 [INFO] [XGBOOST | H+3] Evaluasi & Prediksi: RMSE=85145091.48 | MAE=64784713.23 | MAPE=5.2261% | Future_Pred=1381844428.65
+2026-11-19 16:23:16,958 [INFO] --- Memproses XGBOOST | Target Horizon: 7 Hari ---
+2026-11-19 16:23:25,595 [INFO] [XGBOOST | H+7] Sekuens: train=2156, test=140, context_rows=36
+2026-11-19 16:23:25,599 [INFO] [XGBOOST | H+7] XGBoost RandomizedSearchCV (5 kandidat, 3-fold CV): best_cv_mae=0.12578437 | best_params={"n_estimators": 100, "learning_rate": 0.05, "max_depth": 3, "subsample": 1.0, "colsample_bytree": 1.0}
+2026-11-19 16:23:25,604 [INFO]     Kandidat #1 (rank=5): mean_cv_mae=0.13433380 | std=0.11807188 | n_est=100 lr=0.100 depth=5 sub=1.0 col=1.0
+2026-11-19 16:23:25,607 [INFO]     Kandidat #2 (rank=4): mean_cv_mae=0.13424472 | std=0.11666116 | n_est=200 lr=0.100 depth=5 sub=1.0 col=0.8
+2026-11-19 16:23:25,608 [INFO]     Kandidat #3 (rank=3): mean_cv_mae=0.12824492 | std=0.11931625 | n_est=100 lr=0.100 depth=3 sub=0.8 col=1.0
+2026-11-19 16:23:25,610 [INFO]     Kandidat #4 (rank=1): mean_cv_mae=0.12578437 | std=0.11646583 | n_est=100 lr=0.050 depth=3 sub=1.0 col=1.0 <-- BEST
+2026-11-19 16:23:25,617 [INFO]     Kandidat #5 (rank=2): mean_cv_mae=0.12762953 | std=0.12033908 | n_est=100 lr=0.100 depth=3 sub=0.8 col=0.8
+2026-11-19 16:23:25,619 [INFO] [XGBOOST | H+7] Evaluasi & Prediksi: RMSE=121486314.11 | MAE=95414687.71 | MAPE=7.6612% | Future_Pred=1398791787.53
+2026-11-19 16:23:25,861 [INFO] === Menjalankan Algoritma: LSTM ===
+2026-11-19 16:23:25,863 [INFO] --- Memproses LSTM | Target Horizon: 1 Hari ---
+2026-11-19 16:23:58,540 [INFO] [LSTM | H+1] Sekuens: train=2162, test=140, context_rows=30
+2026-11-19 16:23:58,635 [INFO] [LSTM | H+1] LSTM Training: 13/30 epoch | best_epoch=10 (val_loss=0.00096196, train_loss=0.00096815) | stopped_early=True
+2026-11-19 16:23:58,651 [INFO]     Epoch 01: train_loss=0.01184851 | val_loss=0.00139135
+2026-11-19 16:23:58,658 [INFO]     Epoch 02: train_loss=0.00175024 | val_loss=0.00126137
+2026-11-19 16:23:58,763 [INFO]     Epoch 03: train_loss=0.00140897 | val_loss=0.00145970
+2026-11-19 16:23:58,767 [INFO]     Epoch 04: train_loss=0.00147475 | val_loss=0.00117127
+2026-11-19 16:23:58,768 [INFO]     Epoch 05: train_loss=0.00120489 | val_loss=0.00147834
+2026-11-19 16:23:58,780 [INFO]     Epoch 06: train_loss=0.00118053 | val_loss=0.00121440
+2026-11-19 16:23:58,795 [INFO]     Epoch 07: train_loss=0.00111415 | val_loss=0.00106549
+2026-11-19 16:23:58,804 [INFO]     Epoch 08: train_loss=0.00108145 | val_loss=0.00123087
+2026-11-19 16:23:58,817 [INFO]     Epoch 09: train_loss=0.00099205 | val_loss=0.00181900
+2026-11-19 16:23:58,824 [INFO]     Epoch 10: train_loss=0.00096815 | val_loss=0.00096196 <-- BEST (restore_best_weights)
+2026-11-19 16:23:58,831 [INFO]     Epoch 11: train_loss=0.00097839 | val_loss=0.00111579
+2026-11-19 16:23:58,849 [INFO]     Epoch 12: train_loss=0.00087740 | val_loss=0.00177935
+2026-11-19 16:23:58,870 [INFO]     Epoch 13: train_loss=0.00087824 | val_loss=0.00192567
+2026-11-19 16:23:58,914 [INFO] [LSTM | H+1] Evaluasi & Prediksi: RMSE=62927546.80 | MAE=46816230.08 | MAPE=3.6425% | Future_Pred=1384194894.84
+2026-11-19 16:23:58,921 [INFO] --- Memproses LSTM | Target Horizon: 3 Hari ---
+2026-11-19 16:24:17,614 [INFO] [LSTM | H+3] Sekuens: train=2160, test=140, context_rows=32
+2026-11-19 16:24:17,617 [INFO] [LSTM | H+3] LSTM Training: 6/30 epoch | best_epoch=3 (val_loss=0.00155777, train_loss=0.00178686) | stopped_early=True
+2026-11-19 16:24:17,620 [INFO]     Epoch 01: train_loss=0.01126858 | val_loss=0.00455538
+2026-11-19 16:24:17,622 [INFO]     Epoch 02: train_loss=0.00203016 | val_loss=0.00203581
+2026-11-19 16:24:17,623 [INFO]     Epoch 03: train_loss=0.00178686 | val_loss=0.00155777 <-- BEST (restore_best_weights)
+2026-11-19 16:24:17,627 [INFO]     Epoch 04: train_loss=0.00151836 | val_loss=0.00263938
+2026-11-19 16:24:17,629 [INFO]     Epoch 05: train_loss=0.00143265 | val_loss=0.00261396
+2026-11-19 16:24:17,634 [INFO]     Epoch 06: train_loss=0.00138436 | val_loss=0.00156944
+2026-11-19 16:24:17,644 [INFO] [LSTM | H+3] Evaluasi & Prediksi: RMSE=83551924.32 | MAE=64338264.89 | MAPE=4.9939% | Future_Pred=1377654736.36
+2026-11-19 16:24:17,649 [INFO] --- Memproses LSTM | Target Horizon: 7 Hari ---
+2026-11-19 16:24:35,260 [INFO] [LSTM | H+7] Sekuens: train=2156, test=140, context_rows=36
+2026-11-19 16:24:35,261 [INFO] [LSTM | H+7] LSTM Training: 7/30 epoch | best_epoch=4 (val_loss=0.00242338, train_loss=0.00233285) | stopped_early=True
+2026-11-19 16:24:35,262 [INFO]     Epoch 01: train_loss=0.01090853 | val_loss=0.00667589
+2026-11-19 16:24:35,264 [INFO]     Epoch 02: train_loss=0.00256946 | val_loss=0.00269864
+2026-11-19 16:24:35,266 [INFO]     Epoch 03: train_loss=0.00265202 | val_loss=0.00288423
+2026-11-19 16:24:35,281 [INFO]     Epoch 04: train_loss=0.00233285 | val_loss=0.00242338 <-- BEST (restore_best_weights)
+2026-11-19 16:24:35,282 [INFO]     Epoch 05: train_loss=0.00206181 | val_loss=0.00822583
+2026-11-19 16:24:35,286 [INFO]     Epoch 06: train_loss=0.00204810 | val_loss=0.00805714
+2026-11-19 16:24:35,295 [INFO]     Epoch 07: train_loss=0.00176409 | val_loss=0.00599202
+2026-11-19 16:24:35,296 [INFO] [LSTM | H+7] Evaluasi & Prediksi: RMSE=116982105.43 | MAE=84757538.96 | MAPE=6.7652% | Future_Pred=1410620792.58
+2026-11-19 16:24:35,767 [INFO] === Menjalankan Algoritma: HYBRID ===
+2026-11-19 16:24:35,771 [INFO] --- Memproses HYBRID | Target Horizon: 1 Hari ---
+2026-11-19 16:24:59,905 [INFO] [HYBRID | H+1] Sekuens: train=2162, test=140, context_rows=30
+2026-11-19 16:25:00,186 [INFO] [HYBRID | H+1] LSTM Training: 5/30 epoch | best_epoch=2 (val_loss=0.00132792, train_loss=0.00184831) | stopped_early=True
+2026-11-19 16:25:00,207 [INFO]     Epoch 01: train_loss=0.01278594 | val_loss=0.00165442
+2026-11-19 16:25:00,379 [INFO]     Epoch 02: train_loss=0.00184831 | val_loss=0.00132792 <-- BEST (restore_best_weights)
+2026-11-19 16:25:00,402 [INFO]     Epoch 03: train_loss=0.00163816 | val_loss=0.00157110
+2026-11-19 16:25:00,427 [INFO]     Epoch 04: train_loss=0.00153285 | val_loss=0.00153222
+2026-11-19 16:25:00,501 [INFO]     Epoch 05: train_loss=0.00128621 | val_loss=0.00154417
+2026-11-19 16:25:00,582 [INFO] [HYBRID | H+1] XGBoost RandomizedSearchCV (5 kandidat, 3-fold CV): best_cv_mae=0.01867252 | best_params={"n_estimators": 100, "learning_rate": 0.05, "max_depth": 3, "subsample": 1.0, "colsample_bytree": 1.0}
+2026-11-19 16:25:00,619 [INFO]     Kandidat #1 (rank=4): mean_cv_mae=0.02129740 | std=0.00809327 | n_est=100 lr=0.100 depth=5 sub=1.0 col=1.0
+2026-11-19 16:25:00,645 [INFO]     Kandidat #2 (rank=5): mean_cv_mae=0.02323481 | std=0.00726047 | n_est=200 lr=0.100 depth=5 sub=1.0 col=0.8
+2026-11-19 16:25:00,664 [INFO]     Kandidat #3 (rank=2): mean_cv_mae=0.02017039 | std=0.00617232 | n_est=100 lr=0.100 depth=3 sub=0.8 col=1.0
+2026-11-19 16:25:00,681 [INFO]     Kandidat #4 (rank=1): mean_cv_mae=0.01867252 | std=0.00736998 | n_est=100 lr=0.050 depth=3 sub=1.0 col=1.0 <-- BEST
+2026-11-19 16:25:00,692 [INFO]     Kandidat #5 (rank=3): mean_cv_mae=0.02120700 | std=0.00797755 | n_est=100 lr=0.100 depth=3 sub=0.8 col=0.8
+2026-11-19 16:25:00,696 [INFO] [HYBRID | H+1] Residual Stats (scaled): train_mae=0.01769084 | test_mae=0.00870064 | future_base=0.666526 + residual=-0.006391 = 0.660136
+2026-11-19 16:25:00,700 [INFO] [HYBRID | H+1] Evaluasi & Prediksi: RMSE=69364213.38 | MAE=52384897.77 | MAPE=4.1172% | Future_Pred=1392486899.28
+2026-11-19 16:25:00,709 [INFO] --- Memproses HYBRID | Target Horizon: 3 Hari ---
+2026-11-19 16:25:36,573 [INFO] [HYBRID | H+3] Sekuens: train=2160, test=140, context_rows=32
+2026-11-19 16:25:36,579 [INFO] [HYBRID | H+3] LSTM Training: 12/30 epoch | best_epoch=9 (val_loss=0.00140452, train_loss=0.00115398) | stopped_early=True
+2026-11-19 16:25:36,587 [INFO]     Epoch 01: train_loss=0.00722408 | val_loss=0.00234010
+2026-11-19 16:25:36,657 [INFO]     Epoch 02: train_loss=0.00191176 | val_loss=0.00159564
+2026-11-19 16:25:36,724 [INFO]     Epoch 03: train_loss=0.00180555 | val_loss=0.00167701
+2026-11-19 16:25:36,790 [INFO]     Epoch 04: train_loss=0.00169143 | val_loss=0.00152870
+2026-11-19 16:25:36,827 [INFO]     Epoch 05: train_loss=0.00156544 | val_loss=0.00181251
+2026-11-19 16:25:36,886 [INFO]     Epoch 06: train_loss=0.00130506 | val_loss=0.00152104
+2026-11-19 16:25:36,915 [INFO]     Epoch 07: train_loss=0.00141662 | val_loss=0.00213489
+2026-11-19 16:25:36,930 [INFO]     Epoch 08: train_loss=0.00131915 | val_loss=0.00143027
+2026-11-19 16:25:36,966 [INFO]     Epoch 09: train_loss=0.00115398 | val_loss=0.00140452 <-- BEST (restore_best_weights)
+2026-11-19 16:25:36,985 [INFO]     Epoch 10: train_loss=0.00109121 | val_loss=0.00216014
+2026-11-19 16:25:37,015 [INFO]     Epoch 11: train_loss=0.00122454 | val_loss=0.00221650
+2026-11-19 16:25:37,028 [INFO]     Epoch 12: train_loss=0.00102994 | val_loss=0.00181650
+2026-11-19 16:25:37,031 [INFO] [HYBRID | H+3] XGBoost RandomizedSearchCV (5 kandidat, 3-fold CV): best_cv_mae=0.02360791 | best_params={"n_estimators": 100, "learning_rate": 0.05, "max_depth": 3, "subsample": 1.0, "colsample_bytree": 1.0}
+2026-11-19 16:25:37,045 [INFO]     Kandidat #1 (rank=4): mean_cv_mae=0.02672844 | std=0.00720817 | n_est=100 lr=0.100 depth=5 sub=1.0 col=1.0
+2026-11-19 16:25:37,076 [INFO]     Kandidat #2 (rank=5): mean_cv_mae=0.02866240 | std=0.00866300 | n_est=200 lr=0.100 depth=5 sub=1.0 col=0.8
+2026-11-19 16:25:37,079 [INFO]     Kandidat #3 (rank=2): mean_cv_mae=0.02450536 | std=0.00823608 | n_est=100 lr=0.100 depth=3 sub=0.8 col=1.0
+2026-11-19 16:25:37,080 [INFO]     Kandidat #4 (rank=1): mean_cv_mae=0.02360791 | std=0.01088372 | n_est=100 lr=0.050 depth=3 sub=1.0 col=1.0 <-- BEST
+2026-11-19 16:25:37,085 [INFO]     Kandidat #5 (rank=3): mean_cv_mae=0.02559899 | std=0.00875814 | n_est=100 lr=0.100 depth=3 sub=0.8 col=0.8
+2026-11-19 16:25:37,104 [INFO] [HYBRID | H+3] Residual Stats (scaled): train_mae=0.01892658 | test_mae=0.01156924 | future_base=0.658964 + residual=0.007607 = 0.666570
+2026-11-19 16:25:37,110 [INFO] [HYBRID | H+3] Evaluasi & Prediksi: RMSE=73769429.09 | MAE=53715752.18 | MAPE=4.2307% | Future_Pred=1405340050.40
+2026-11-19 16:25:37,114 [INFO] --- Memproses HYBRID | Target Horizon: 7 Hari ---
+2026-11-19 16:26:03,693 [INFO] [HYBRID | H+7] Sekuens: train=2156, test=140, context_rows=36
+2026-11-19 16:26:03,697 [INFO] [HYBRID | H+7] LSTM Training: 6/30 epoch | best_epoch=3 (val_loss=0.00302491, train_loss=0.00212959) | stopped_early=True
+2026-11-19 16:26:03,705 [INFO]     Epoch 01: train_loss=0.00999663 | val_loss=0.00378618
+2026-11-19 16:26:03,714 [INFO]     Epoch 02: train_loss=0.00249180 | val_loss=0.00451419
+2026-11-19 16:26:03,720 [INFO]     Epoch 03: train_loss=0.00212959 | val_loss=0.00302491 <-- BEST (restore_best_weights)
+2026-11-19 16:26:03,723 [INFO]     Epoch 04: train_loss=0.00237920 | val_loss=0.00800897
+2026-11-19 16:26:03,726 [INFO]     Epoch 05: train_loss=0.00217066 | val_loss=0.00967726
+2026-11-19 16:26:03,728 [INFO]     Epoch 06: train_loss=0.00202894 | val_loss=0.00582374
+2026-11-19 16:26:03,766 [INFO] [HYBRID | H+7] XGBoost RandomizedSearchCV (5 kandidat, 3-fold CV): best_cv_mae=0.03426647 | best_params={"n_estimators": 100, "learning_rate": 0.05, "max_depth": 3, "subsample": 1.0, "colsample_bytree": 1.0}
+2026-11-19 16:26:03,769 [INFO]     Kandidat #1 (rank=4): mean_cv_mae=0.03918356 | std=0.00970380 | n_est=100 lr=0.100 depth=5 sub=1.0 col=1.0
+2026-11-19 16:26:03,772 [INFO]     Kandidat #2 (rank=5): mean_cv_mae=0.04293272 | std=0.01201696 | n_est=200 lr=0.100 depth=5 sub=1.0 col=0.8
+2026-11-19 16:26:03,775 [INFO]     Kandidat #3 (rank=2): mean_cv_mae=0.03834760 | std=0.01319581 | n_est=100 lr=0.100 depth=3 sub=0.8 col=1.0
+2026-11-19 16:26:03,779 [INFO]     Kandidat #4 (rank=1): mean_cv_mae=0.03426647 | std=0.01334401 | n_est=100 lr=0.050 depth=3 sub=1.0 col=1.0 <-- BEST
+2026-11-19 16:26:03,785 [INFO]     Kandidat #5 (rank=3): mean_cv_mae=0.03838414 | std=0.01241939 | n_est=100 lr=0.100 depth=3 sub=0.8 col=0.8
+2026-11-19 16:26:03,790 [INFO] [HYBRID | H+7] Residual Stats (scaled): train_mae=0.02723772 | test_mae=0.03143122 | future_base=0.682787 + residual=0.005095 = 0.687882
+2026-11-19 16:26:03,795 [INFO] [HYBRID | H+7] Evaluasi & Prediksi: RMSE=114341552.26 | MAE=86613783.86 | MAPE=6.8995% | Future_Pred=1447910097.57
+2026-11-19 16:26:04,174 [INFO] === RINGKASAN PEMILIHAN MODEL TERBAIK (BEST MODEL) ===
+2026-11-19 16:26:04,178 [INFO] Horizon H+1 | Best by MAPE: LSTM | Best by RMSE: LSTM | Best by MAE: LSTM
+2026-11-19 16:26:04,179 [INFO] Horizon H+3 | Best by MAPE: HYBRID | Best by RMSE: HYBRID | Best by MAE: HYBRID
+2026-11-19 16:26:04,180 [INFO] Horizon H+7 | Best by MAPE: LSTM | Best by RMSE: HYBRID | Best by MAE: LSTM
+2026-11-19 16:26:04,181 [INFO] Overall Best Algorithm (rata-rata MAPE terendah): HYBRID (5.0825%)
+2026-11-19 16:26:04,227 [INFO] Semua model, log proses ('training_process.log'), dan ringkasan ('training_summary.json') berhasil disimpan di '/app/models'.

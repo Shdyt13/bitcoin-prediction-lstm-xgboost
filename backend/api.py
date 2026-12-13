@@ -67,7 +67,7 @@ os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 
 
 def prepare_test_sequences(train_data, test_data, scaler, horizon):
-    """Build windowed test sequences using the tail of the training data as context."""
+    """Membuat sekuens testing dengan data training sebagai konteks historis."""
     context_size = WINDOW_SIZE + horizon - 1
     past_data = train_data[-context_size:]
 
@@ -79,7 +79,7 @@ def prepare_test_sequences(train_data, test_data, scaler, horizon):
 
 @app.route("/api/predict", methods=["POST"])
 def predict_api():
-    """API Endpoint untuk memproses prediksi harga Bitcoin."""
+    """Memproses dataset yang diunggah dan mengembalikan prediksi harga Bitcoin."""
 
     # ==========================================
     # === UPLOAD FILE ===
